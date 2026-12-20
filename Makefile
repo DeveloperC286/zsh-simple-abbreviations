@@ -42,12 +42,4 @@ check-github-actions-workflows-linting:
 
 .PHONY: end-to-end-test
 end-to-end-test: compile
-	python3 end-to-end-tests/test_abbreviation_finding_ignores_arguments.py
-	python3 end-to-end-tests/test_abbreviation_finding_ignores_environment_variables.py
-	python3 end-to-end-tests/test_setting_abbreviation.py
-	python3 end-to-end-tests/test_setting_abbreviation_after_unsetting_array.py
-	python3 end-to-end-tests/test_unsetting_abbreviation.py
-	python3 end-to-end-tests/test_no_space_does_not_expand_abbreviation.py
-	python3 end-to-end-tests/test_no_abbreviations.py
-	python3 end-to-end-tests/test_listing_abbreviations.py
-	python3 end-to-end-tests/test_listing_abbreviations_is_shell_safe.py
+	pytest end-to-end-tests/
