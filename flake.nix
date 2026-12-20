@@ -57,6 +57,7 @@
             pkgs.zsh
             pkgs.python313
             pkgs.python313Packages.pexpect
+            pkgs.python313Packages.pytest
           ];
         };
       }
