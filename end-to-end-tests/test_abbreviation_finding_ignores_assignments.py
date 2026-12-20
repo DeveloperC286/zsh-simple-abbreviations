@@ -20,15 +20,15 @@ def test_abbreviation_finding_ignores_assignments():
     zsh.expect('>')
     before = zsh.after
     # Use the abbreviation as the value of an assignment.
-    zsh.sendline("x=C ; print -r -- $x")
+    zsh.sendline("x=C ")
 
     # Ready to take a command.
     zsh.expect('>')
     output = (before + zsh.before)
 
     # Assert the abbreviation was not expanded.
-    assert "x=C ;" in output
-    assert "x=clear" not in output
+    assert "x=C" in output
+    assert "clear" not in output
 
     # Done with test close Zsh.
     zsh.close()

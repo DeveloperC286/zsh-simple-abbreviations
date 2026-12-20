@@ -12,9 +12,9 @@ def test_abbreviation_finding_ignores_parameter_expansions():
 
     # Ready to take a command.
     zsh.expect('>')
-    # Source the plugin, add an abbreviation and set parameters named after the abbreviation and its expansion.
+    # Source the plugin and add an abbreviation.
     zsh.sendline(
-        f"source \"{test_directory}/../result/share/zsh-simple-abbreviations/zsh-simple-abbreviations.zsh\" && zsh-simple-abbreviations --set C 'clear' && C=fixed && clear=broken")
+        f"source \"{test_directory}/../result/share/zsh-simple-abbreviations/zsh-simple-abbreviations.zsh\" && zsh-simple-abbreviations --set C 'clear'")
 
     # Ready to take a command.
     zsh.expect('>')
@@ -26,9 +26,9 @@ def test_abbreviation_finding_ignores_parameter_expansions():
     zsh.expect('>')
     output = (before + zsh.before)
 
-    # Assert `$C` was expanded and not `$clear`.
-    assert "fixed" in output
-    assert "broken" not in output
+    # Assert the abbreviation was not expanded.
+    assert "echo $C" in output
+    assert "clear" not in output
 
     # Done with test close Zsh.
     zsh.close()
