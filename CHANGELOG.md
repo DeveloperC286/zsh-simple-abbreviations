@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2 (2026-12-21)
+
+## What's Changed
+* chore(deps): update nix flake lock by @renovate[bot] in https://github.com/DeveloperC286/zsh-simple-abbreviations/pull/328
+
+
+**Full Changelog**: https://github.com/DeveloperC286/zsh-simple-abbreviations/compare/v1.2.1...v1.2.2
+
 ## 1.2.1 (2026-12-20)
 
 ## What's Changed
